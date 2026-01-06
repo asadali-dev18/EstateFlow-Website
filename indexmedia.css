@@ -1,0 +1,1507 @@
+
+
+
+@media screen and (max-width:1024px) {
+  *{
+  margin: 0;
+  padding: 0 ;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+header{
+  width: 95%;
+  height: 4rem;
+  border-radius: 2rem;
+  margin-top: 1.5rem;
+  margin-left: 2rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed; /* Scroll ke sath sath chalne ke liye */
+  top: 0;
+  left: 0%;
+  z-index: 1000;
+  transform: translateX(-50%); /* Center align karne ke liye kyunki width 95% hai */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideDown 0.3s ease-out 1s 1 forwards;
+  opacity: 0;
+}
+header.shrunk {
+  width: 50%; /* Navbar choti ho kar srf beech mein reh jayegi */
+  height: 3.5rem;
+  margin-top: 0.5rem;
+  justify-content: center; /* Links ko center karne ke liye */
+  border-radius: 5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 16rem;
+  box-shadow: 0 3px 26px #2F374F; /* Dark theme color jo tumne buttons mein use kiya */
+}
+.Logo{
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 2rem; 
+    color: #2F374F;   
+}
+.about-head{
+  font-size: 2.5rem;
+  top: 10%;
+  left: 8%;
+  color: #2F374F;
+  position: absolute;
+}
+.about-para{
+  color: #2F374F;
+  text-align: justify;
+  font-size: 1.25rem;
+  width: 25rem;
+  opacity: 80%;
+  top: 17%;
+  left: 8%;
+position: absolute;
+}
+.about-img-1{
+  position: absolute;
+  width: 23rem;
+  left: 60%;
+  top: 8%;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+    transform: translateZ(0); /* GPU acceleration trigger */
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+.about-img-2{
+  position: absolute;
+  width: 28rem;
+  left: 5%;
+  top: 48%;
+ contain: layout paint;   /* Browser ko batata hai ke is image ka asar bahar nahi hoga */
+    will-change: transform;
+    transform: translate3d(0,0,0); /* 3D acceleration force karta hai */
+    z-index: 5;
+}
+.catalog-container{
+  width: 100%;
+  height: 35rem;
+  margin-top: -12rem;
+  display: flex;
+  min-height: 80vh;
+  justify-content: space-between;
+  align-items: center;
+  /* background-color: #2F374F; */
+}
+.catalog-info{
+  margin-left: 10rem;
+}
+.catalog-head{
+  font-size: 2.5rem;
+   margin-left: -6rem;
+}
+.catalog-para{
+  width: 20rem;
+  font-size: 1.25rem;
+  margin: 1rem 0;
+  text-align: justify;
+  margin-left: -6rem;
+}
+.catalog-btns{
+  margin-left: -6rem;
+}
+.catalog-btns button{
+  padding: 0.55rem 1rem;
+  border-radius: 50%;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2F374F;
+  color: white;
+  border: none;
+  font-size: 1.25rem;
+}
+.catalog-display {
+  position: relative;
+  width: 28rem;
+  height: 40rem;
+  overflow: hidden;
+  margin-right: 5rem;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Shuru mein image center mein bilkul patli (scaleX 0) hogi */
+  transform: scaleX(0);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.39, 0.575, 0.565, 1);
+  z-index: 1;
+}
+
+.slide.active {
+  /* Active hote hi center se phail kar poori ho jayegi */
+  transform: scaleX(1);
+  opacity: 1;
+  z-index: 2;
+}
+.search-container{
+  width: 100%;
+  /* min-height: 80vh; */
+  margin-bottom: -8rem;
+  height: 10rem;
+}
+.search-container strong{
+  font-size: 2.15rem;
+  margin-left: 1rem;
+  color: #2F374F;
+}
+.search-container p{
+  font-size: 1.25rem;
+  text-align: center;
+  margin:1rem 0;
+  color: #2F374F;
+  opacity: 80%;
+  margin-bottom: 2rem;
+}
+.search-split{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 55rem;
+    margin: 0 auto;
+      background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+    border-radius: 30px;
+    overflow: hidden; /* Image aur form ke corners round karne ke liye */
+}
+.search-left-form{
+  flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+}
+.input-box { margin-bottom: 20px; }
+.input-row { display: flex; gap: 15px; }
+.input-box label { display: block; font-weight: bold; margin-bottom: 5px; color: #2F374F; }
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.full-search-btn{
+  width: 100%;
+    background: #2F374F;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+.search-img img{
+  width: 26rem;
+}
+}
+
+
+
+
+@media screen and (max-width:768px) {
+  *{
+  margin: 0;
+  padding: 0 ;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+header{
+  width: 90%;
+  height: 4rem;
+  border-radius: 2rem;
+  margin-top: 1.5rem;
+  margin-left: 2.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed; /* Scroll ke sath sath chalne ke liye */
+  top: 0;
+  left: 0%;
+  z-index: 1000;
+  transform: translateX(-50%); /* Center align karne ke liye kyunki width 95% hai */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideDown 0.3s ease-out 1s 1 forwards;
+  opacity: 0;
+}
+header.shrunk {
+  width: 50%; /* Navbar choti ho kar srf beech mein reh jayegi */
+  height: 3.5rem;
+  margin-top: 0.5rem;
+  justify-content: center; /* Links ko center karne ke liye */
+  border-radius: 5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 12rem;
+  box-shadow: 0 3px 26px #2F374F; /* Dark theme color jo tumne buttons mein use kiya */
+}
+.navbar{
+  display: none;
+} 
+header.shrunk .Logo{
+  display: block;
+  margin-left: -1rem;
+}
+header.shrunk .header-btn {
+  display: none;
+}
+.hero-container{
+  width: 90%;
+  height: 35rem;
+  margin-left: 2rem;
+  margin-top: 7rem;
+  margin-bottom: 2rem;
+  border-radius: 2rem;
+  position: relative;
+  overflow: hidden;
+  background-color: black;
+      animation: scaleup 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) 1s 1 normal both;
+}
+.hero-img img{
+  width: 90rem;
+  position: absolute;
+  top: -7rem;
+  opacity: 62%;
+}
+.hero-heading{
+  z-index: 5;
+  position: absolute;
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  top: 33%;
+  left: 19%;
+}
+.hero-subhead{
+  width: 30rem;
+  text-align: center;
+  position: absolute;
+  z-index: 5;
+  color: white;
+  font-size: 1.05rem;
+  top: 49%;
+  left: 15%;
+}
+.hero-btn{
+  text-decoration: none;
+  color: white;
+  background-color: transparent;
+  font-weight: bold;
+  position: absolute;
+  border: 2px solid white;
+  padding: 1rem 1.5rem;
+  border-radius: 2rem;
+  left: 35.5%;
+  top:60%;
+  transition: all 0.2s ease;
+}
+.Logo{
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 2rem; 
+    color: #2F374F;   
+}
+.about-container{
+  width: 100%;
+  height: 5rem;
+  margin-bottom: -28rem;
+    position: relative;
+}
+.about-head{
+  font-size: 2.15rem;
+  top: 10%;
+  left: 5%;
+  color: #2F374F;
+  position: absolute;
+}
+.about-para{
+  color: #2F374F;
+  text-align: justify;
+  font-size: 1.05rem;
+  width: 20rem;
+  opacity: 80%;
+  top: 17%;
+  left: 5%;
+position: absolute;
+}
+.about-img-1{
+  position: absolute;
+  width: 18rem;
+  left: 52%;
+  top: 8%;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+    transform: translateZ(0); /* GPU acceleration trigger */
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+.about-img-2{
+  position: absolute;
+  width: 20rem;
+  left: 5%;
+  top: 50%;
+ contain: layout paint;   /* Browser ko batata hai ke is image ka asar bahar nahi hoga */
+    will-change: transform;
+    transform: translate3d(0,0,0); /* 3D acceleration force karta hai */
+    z-index: 5;
+}
+.catalog-container{
+  width: 100%;
+  height: 35rem;
+  margin-top: 12rem;
+  display: flex;
+  min-height: 80vh;
+  justify-content: space-between;
+  align-items: center;
+  /* background-color: #2F374F; */
+}
+.catalog-info{
+  margin-left: 10rem;
+}
+.catalog-head{
+  font-size: 2.15rem;
+   margin-left: -7rem;
+}
+.catalog-para{
+  width: 15rem;
+  font-size: 1.25rem;
+  margin: 1rem 0;
+  text-align: justify;
+  margin-left: -7rem;
+}
+.catalog-btns{
+  margin-left: -7rem;
+}
+.catalog-btns button{
+  padding: 0.55rem 1rem;
+  border-radius: 50%;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2F374F;
+  color: white;
+  border: none;
+  font-size: 1.25rem;
+}
+.catalog-display {
+  position: relative;
+  width: 18rem;
+  height: 30rem;
+  overflow: hidden;
+  margin-right: 3.5rem;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Shuru mein image center mein bilkul patli (scaleX 0) hogi */
+  transform: scaleX(0);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.39, 0.575, 0.565, 1);
+  z-index: 1;
+}
+
+.slide.active {
+  /* Active hote hi center se phail kar poori ho jayegi */
+  transform: scaleX(1);
+  opacity: 1;
+  z-index: 2;
+}
+.search-container{
+  width: 100%;
+  /* min-height: 80vh; */
+  margin-bottom: -6rem;
+  height: 10rem;
+}
+.search-container strong{
+  font-size: 1.35rem;
+  margin-left: 1rem;
+  color: #2F374F;
+}
+.search-container p{
+  font-size: 1.05rem;
+  text-align: center;
+  margin:1rem 0;
+  color: #2F374F;
+  opacity: 80%;
+  margin-bottom: 2rem;
+}
+.search-split{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 43rem;
+    margin: 0 auto;
+      background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+    border-radius: 30px;
+    overflow: hidden; /* Image aur form ke corners round karne ke liye */
+}
+.search-left-form{
+  flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+}
+.input-box { margin-bottom: 20px; }
+.input-row { display: flex; gap: 15px; }
+.input-box label { display: block; font-weight: bold; margin-bottom: 5px; color: #2F374F; }
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.full-search-btn{
+  width: 100%;
+    background: #2F374F;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+.search-img img{
+  width: 22rem;
+}
+}
+
+
+
+
+
+@media screen and (max-width:480px) {
+  *{
+  margin: 0;
+  padding: 0 ;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+header{
+  width: 90%;
+  height: 4rem;
+  border-radius: 2rem;
+  margin-top: 1.5rem;
+  margin-left: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed; /* Scroll ke sath sath chalne ke liye */
+  top: 0;
+  left: 0%;
+  z-index: 1000;
+  transform: translateX(-50%); /* Center align karne ke liye kyunki width 95% hai */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideDown 0.3s ease-out 1s 1 forwards;
+  opacity: 0;
+}
+header.shrunk {
+  width: 50%; /* Navbar choti ho kar srf beech mein reh jayegi */
+  height: 3.5rem;
+  margin-top: 1rem;
+  justify-content: center; /* Links ko center karne ke liye */
+  border-radius: 5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 7.5rem;
+  box-shadow: 0 3px 26px #2F374F; /* Dark theme color jo tumne buttons mein use kiya */
+}
+.navbar, .header-btn{
+  display: none;
+} 
+header.shrunk .Logo{
+  display: block;
+  margin-left: 0rem;
+}
+header.shrunk .header-btn {
+  display: none;
+}
+.hero-container{
+  width: 90%;
+  height: 35rem;
+  margin-left: 1.35rem;
+  margin-top: 7rem;
+  margin-bottom: 0rem;
+  border-radius: 2rem;
+  position: relative;
+  overflow: hidden;
+  background-color: black;
+      animation: scaleup 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) 1s 1 normal both;
+}
+.hero-img img{
+  width: 90rem;
+  position: absolute;
+  top: -7rem;
+  opacity: 62%;
+}
+.hero-heading{
+  width: 20rem;
+  z-index: 5;
+  position: absolute;
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  top: 23%;
+  left: 12%;
+}
+.hero-subhead{
+  width: 20rem;
+  text-align: center;
+  position: absolute;
+  z-index: 5;
+  color: white;
+  font-size: 1.05rem;
+  top: 46%;
+  left: 12%;
+}
+.hero-btn{
+  text-decoration: none;
+  color: white;
+  background-color: transparent;
+  font-weight: bold;
+  position: absolute;
+  border: 2px solid white;
+  padding: 1rem 1.5rem;
+  border-radius: 2rem;
+  left: 25.5%;
+  top:60%;
+  transition: all 0.2s ease;
+}
+.Logo{
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 8.25rem; 
+    color: #2F374F;   
+}
+.about-container{
+  width: 100%;
+  height: 5rem;
+  margin-left: 1.5rem;
+    position: relative;
+}
+.about-head{
+  font-size: 2.15rem;
+  top: 10%;
+  left: 21%;
+  color: #2F374F;
+  position: absolute;
+}
+.about-para{
+  color: #2F374F;
+  text-align: justify;
+  font-size: 1.05rem;
+  width: 20rem;
+  opacity: 80%;
+  top: 17%;
+  left: 10%;
+position: absolute;
+}
+.about-img-1{
+  position: absolute;
+  width: 18rem;
+  left: 52%;
+  display: none;
+  top: 8%;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+    transform: translateZ(0); /* GPU acceleration trigger */
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+.about-img-2{
+  position: absolute;
+  width: 20rem;
+  left: 10%;
+  top: 45%;
+ contain: layout paint;   /* Browser ko batata hai ke is image ka asar bahar nahi hoga */
+    will-change: transform;
+    transform: translate3d(0,0,0); /* 3D acceleration force karta hai */
+    z-index: 5;
+}
+.catalog-container{
+  width: 100%;
+  height: 10rem;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-evenly;
+  margin-bottom: 2rem;
+  margin-top: 25rem;
+  margin-left: 0.25rem;
+  align-items: center;
+  /* background-color: #2F374F; */
+}
+.catalog-info{
+  margin-left: 6rem;
+  text-align: center;
+}
+.catalog-head{
+  font-size: 2.15rem;
+   margin-left: -7rem;
+}
+.catalog-para{
+  width: 15rem;
+  font-size: 1.25rem;
+  margin: 1rem 0;
+  text-align: justify;
+  margin-left: -7rem;
+}
+.catalog-btns{
+  margin-left: -7rem;
+}
+.catalog-btns button{
+  padding: 0.55rem 1rem;
+  border-radius: 50%;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2F374F;
+  color: white;
+  border: none;
+  font-size: 1.25rem;
+}
+.catalog-display {
+  position: relative;
+  width: 18rem;
+  height: 30rem;
+  overflow: hidden;
+  margin-right: 1rem;
+}
+
+.slide {
+  position: absolute;
+  top: -3%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Shuru mein image center mein bilkul patli (scaleX 0) hogi */
+  transform: scaleX(0);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.39, 0.575, 0.565, 1);
+  z-index: 1;
+}
+
+.slide.active {
+  /* Active hote hi center se phail kar poori ho jayegi */
+  transform: scaleX(1);
+  opacity: 1;
+  z-index: 2;
+}
+.search-container{
+  width: 100%;
+  /* min-height: 80vh; */
+  margin-bottom: 25rem;
+  height: 10rem;
+}
+.search-container strong{
+  font-size: 1.35rem;
+  margin-left: 1rem;
+  color: #2F374F;
+}
+.search-container p{
+  font-size: 1.05rem;
+  text-align: center;
+  margin:1rem 0;
+  color: #2F374F;
+  opacity: 80%;
+  margin-bottom: 2rem;
+}
+.search-split{
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 23rem;
+ margin-left: 2.95rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+    border-radius: 30px;
+    overflow: hidden; /* Image aur form ke corners round karne ke liye */
+}
+.search-left-form{
+  flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+}
+.input-box { margin-bottom: 20px; }
+.input-row { display: flex; gap: 15px; }
+.input-box label { display: block; font-weight: bold; margin-bottom: 5px; color: #2F374F; }
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.full-search-btn{
+  width: 100%;
+    background: #2F374F;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+.search-img img{
+  width: 22rem;
+}
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+.info-item {
+    margin-top: 20px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    color: white;
+}
+.contact-info {
+  margin-left: 2rem;
+  flex: 1;
+}
+.contact-info p{
+  color: white;
+}
+footer p{
+  color: white;
+  text-align: center;
+}
+}
+
+
+
+
+@media screen and (max-width:380px) {
+  *{
+  margin: 0;
+  padding: 0 ;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+header{
+  width: 85%;
+  height: 4rem;
+  border-radius: 2rem;
+  margin-top: 1.5rem;
+  margin-left: 1.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed; /* Scroll ke sath sath chalne ke liye */
+  top: 0;
+  left: 0%;
+  z-index: 1000;
+  transform: translateX(-50%); /* Center align karne ke liye kyunki width 95% hai */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideDown 0.3s ease-out 1s 1 forwards;
+  opacity: 0;
+}
+header.shrunk {
+  width: 60%; /* Navbar choti ho kar srf beech mein reh jayegi */
+  height: 3.5rem;
+  margin-top: 0.5rem;
+  justify-content: center; /* Links ko center karne ke liye */
+  border-radius: 5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 4.5rem;
+  box-shadow: 0 3px 26px #2F374F; /* Dark theme color jo tumne buttons mein use kiya */
+}
+.navbar, .header-btn{
+  display: none;
+} 
+header.shrunk .Logo{
+  display: block;
+  margin-left: 0rem;
+}
+header.shrunk .header-btn {
+  display: none;
+}
+.hero-container{
+  width: 90%;
+  height: 35rem;
+  margin-left: 1rem;
+  margin-top: 7rem;
+  margin-bottom: 0rem;
+  border-radius: 2rem;
+  position: relative;
+  overflow: hidden;
+  background-color: black;
+      animation: scaleup 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) 1s 1 normal both;
+}
+.hero-img img{
+  width: 90rem;
+  position: absolute;
+  top: -7rem;
+  opacity: 62%;
+}
+.hero-heading{
+  width: 15rem;
+  z-index: 5;
+  position: absolute;
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  top: 23%;
+  left: 15%;
+}
+.hero-subhead{
+  width: 15rem;
+  text-align: center;
+  position: absolute;
+  z-index: 5;
+  color: white;
+  font-size: 1.05rem;
+  top: 46%;
+  left: 15%;
+}
+.hero-btn{
+  text-decoration: none;
+  color: white;
+  background-color: transparent;
+  font-weight: bold;
+  position: absolute;
+  border: 2px solid white;
+  padding: 1rem 1.5rem;
+  border-radius: 2rem;
+  left: 20%;
+  top:65%;
+  transition: all 0.2s ease;
+}
+.Logo{
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 5rem; 
+    color: #2F374F;   
+}
+.about-container{
+  width: 100%;
+  height: 5rem;
+    position: relative;
+}
+.about-head{
+  font-size: 1.5rem;
+  top: 10%;
+  left: 25%;
+  color: #2F374F;
+  position: absolute;
+}
+.about-para{
+  color: #2F374F;
+  text-align: justify;
+  font-size: 1.05rem;
+  width: 15rem;
+  opacity: 80%;
+  top: 17%;
+  left: 13%;
+position: absolute;
+}
+.about-img-1{
+  position: absolute;
+  width: 18rem;
+  left: 52%;
+  display: none;
+  top: 10%;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+    transform: translateZ(0); /* GPU acceleration trigger */
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+.about-img-2{
+  position: absolute;
+  width: 15rem;
+  left: 13%;
+  top: 69%;
+ contain: layout paint;   /* Browser ko batata hai ke is image ka asar bahar nahi hoga */
+    will-change: transform;
+    transform: translate3d(0,0,0); /* 3D acceleration force karta hai */
+    z-index: 5;
+}
+.catalog-container{
+  width: 100%;
+  height: 10rem;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-evenly;
+  margin-top:  31rem;
+  margin-bottom: -6rem;
+  align-items: center;
+  /* background-color: #2F374F; */
+}
+.catalog-info{
+  margin-left: 6rem;
+  margin-top: 0rem;
+  text-align: center;
+}
+.catalog-head{
+  font-size: 1.5rem;
+   margin-left: -7rem;
+}
+.catalog-para{
+  width: 14rem;
+  font-size: 1rem;
+  margin: 1rem 0;
+  text-align: justify;
+  margin-left: -7rem;
+}
+.catalog-btns{
+  margin-left: -7rem;
+}
+.catalog-btns button{
+  padding: 0.55rem 1rem;
+  border-radius: 50%;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2F374F;
+  color: white;
+  border: none;
+  font-size: 1.25rem;
+}
+.catalog-display {
+  position: relative;
+  width: 14rem;
+  height: 20rem;
+  overflow: hidden;
+  margin-right: 0rem;
+}
+
+.slide {
+  position: absolute;
+  top: -3%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Shuru mein image center mein bilkul patli (scaleX 0) hogi */
+  transform: scaleX(0);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.39, 0.575, 0.565, 1);
+  z-index: 1;
+}
+
+.slide.active {
+  /* Active hote hi center se phail kar poori ho jayegi */
+  transform: scaleX(1);
+  opacity: 1;
+  z-index: 2;
+}
+.search-container{
+  width: 100%;
+  /* min-height: 80vh; */
+  margin-bottom: 25rem;
+  margin-top: 7rem;
+  height: 10rem;
+}
+.search-container strong{
+  font-size: 1.45rem;
+  width: 10rem;
+  margin-left: -2.5rem;
+  color: #2F374F;
+}
+.search-container p{
+  width: 13rem;
+  font-size: 1.05rem;
+  text-align: center;
+  margin-left: -2rem;
+  color: #2F374F;
+  opacity: 80%;
+  margin-bottom: 2rem;
+}
+.search-split{
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 17rem;
+ margin-left: 3.25rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+    border-radius: 30px;
+    overflow: hidden; /* Image aur form ke corners round karne ke liye */
+}
+.search-left-form{
+  flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+}
+.input-box { margin-bottom: 20px; }
+.input-row { display: flex; gap: 10px; }
+.input-box label { font-size: 0.75rem; display: block; font-weight: bold; margin-bottom: 5px; color: #2F374F; margin-left: -2rem; }
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-left: -2.5rem;
+}
+.full-search-btn{
+  width: 100%;
+    background: #2F374F;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: -1.5rem;
+    transition: 0.3s;
+}
+.search-img img{
+  width: 20rem;
+}
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+.info-item {
+    margin-top: 20px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    color: white;
+}
+.contact-info {
+  margin-left: 2rem;
+  flex: 1;
+}
+.contact-info p{
+  color: white;
+}
+footer p{
+  color: white;
+  text-align: center;
+}
+}
+
+
+
+
+
+
+
+
+
+@media screen and (max-width:325px) {
+  *{
+  margin: 0;
+  padding: 0 ;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+header{
+  width: 85%;
+  height: 4rem;
+  border-radius: 2rem;
+  margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed; /* Scroll ke sath sath chalne ke liye */
+  top: 0;
+  left: 0%;
+  z-index: 1000;
+  transform: translateX(-50%); /* Center align karne ke liye kyunki width 95% hai */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideDown 0.3s ease-out 1s 1 forwards;
+  opacity: 0;
+}
+header.shrunk {
+  width: 60%; /* Navbar choti ho kar srf beech mein reh jayegi */
+  height: 3.5rem;
+  margin-top: 0.5rem;
+  justify-content: center; /* Links ko center karne ke liye */
+  border-radius: 5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 3.75rem;
+  box-shadow: 0 3px 26px #2F374F; /* Dark theme color jo tumne buttons mein use kiya */
+}
+.navbar, .header-btn{
+  display: none;
+} 
+header.shrunk .Logo{
+  display: block;
+  margin-left: 0rem;
+}
+header.shrunk .header-btn {
+  display: none;
+}
+.hero-container{
+  width: 90%;
+  height: 35rem;
+  margin-left: 1rem;
+  margin-top: 7rem;
+  margin-bottom: 0rem;
+  border-radius: 2rem;
+  position: relative;
+  overflow: hidden;
+  background-color: black;
+      animation: scaleup 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) 1s 1 normal both;
+}
+.hero-img img{
+  width: 90rem;
+  position: absolute;
+  top: -7rem;
+  opacity: 62%;
+}
+.hero-heading{
+  width: 15rem;
+  z-index: 5;
+  position: absolute;
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  top: 23%;
+  left: 8%;
+}
+.hero-subhead{
+  width: 15rem;
+  text-align: center;
+  position: absolute;
+  z-index: 5;
+  color: white;
+  font-size: 1.05rem;
+  top: 46%;
+  left: 8%;
+}
+.hero-btn{
+  text-decoration: none;
+  color: white;
+  background-color: transparent;
+  font-weight: bold;
+  position: absolute;
+  border: 2px solid white;
+  padding: 1rem 1.5rem;
+  border-radius: 2rem;
+  left: 16%;
+  top:65%;
+  transition: all 0.2s ease;
+}
+.Logo{
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 3.85rem; 
+    color: #2F374F;   
+}
+.about-container{
+  width: 100%;
+  height: 5rem;
+  margin-bottom: 8rem;
+    position: relative;
+}
+.about-head{
+  font-size: 1.5rem;
+  top: 10%;
+  left: 20%;
+  color: #2F374F;
+  position: absolute;
+}
+.about-para{
+  color: #2F374F;
+  text-align: justify;
+  font-size: 1.05rem;
+  width: 15rem;
+  opacity: 80%;
+  top: 17%;
+  left: 7%;
+position: absolute;
+}
+.about-img-1{
+  position: absolute;
+  width: 18rem;
+  left: 52%;
+  display: none;
+  top: 10%;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+    transform: translateZ(0); /* GPU acceleration trigger */
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+.about-img-2{
+  position: absolute;
+  width: 15rem;
+  left: 8%;
+  top: 70%;
+ contain: layout paint;   /* Browser ko batata hai ke is image ka asar bahar nahi hoga */
+    will-change: transform;
+    transform: translate3d(0,0,0); /* 3D acceleration force karta hai */
+    z-index: 5;
+}
+.catalog-container{
+  width: 100%;
+  height: 10rem;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-evenly;
+  margin-bottom: 1rem;
+  margin-left: 0.5rem;
+  margin-top: 1rem;
+  align-items: center;
+  /* background-color: #2F374F; */
+}
+.catalog-info{
+  margin-left: 6rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+.catalog-head{
+  font-size: 1.5rem;
+   margin-left: -7rem;
+}
+.catalog-para{
+  width: 14rem;
+  font-size: 1rem;
+  margin: 1rem 0;
+  text-align: justify;
+  margin-left: -7rem;
+}
+.catalog-btns{
+  margin-left: -7rem;
+}
+.catalog-btns button{
+  padding: 0.55rem 1rem;
+  border-radius: 50%;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2F374F;
+  color: white;
+  border: none;
+  font-size: 1.25rem;
+}
+.catalog-display {
+  position: relative;
+  width: 14rem;
+  height: 20rem;
+  overflow: hidden;
+  margin-right: 0rem;
+}
+
+.slide {
+  position: absolute;
+  top: -3%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Shuru mein image center mein bilkul patli (scaleX 0) hogi */
+  transform: scaleX(0);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.39, 0.575, 0.565, 1);
+  z-index: 1;
+}
+
+.slide.active {
+  /* Active hote hi center se phail kar poori ho jayegi */
+  transform: scaleX(1);
+  opacity: 1;
+  z-index: 2;
+}
+.search-container{
+  width: 100%;
+  /* min-height: 80vh; */
+  margin-top: -1rem;
+  margin-bottom: 35rem;
+  height: 10rem;
+}
+.search-container strong{
+  font-size: 1.45rem;
+  width: 10rem;
+  margin-left: -2.5rem;
+  color: #2F374F;
+}
+.search-container p{
+  width: 13rem;
+  font-size: 1.05rem;
+  text-align: center;
+  margin-left: -2rem;
+  color: #2F374F;
+  opacity: 80%;
+  margin-bottom: 2rem;
+}
+.search-split{
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 17rem;
+ margin-left: 1.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 26px #2F374F;
+    border-radius: 30px;
+    overflow: hidden; /* Image aur form ke corners round karne ke liye */
+}
+.search-left-form{
+  flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+}
+.input-box { margin-bottom: 20px; }
+.input-row { display: flex; gap: 10px; }
+.input-box label { font-size: 0.75rem; display: block; font-weight: bold; margin-bottom: 5px; color: #2F374F; margin-left: -2rem; }
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-left: -2.5rem;
+}
+.full-search-btn{
+  width: 100%;
+    background: #2F374F;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: -1.5rem;
+    transition: 0.3s;
+}
+.search-img img{
+  width: 20rem;
+}
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+.info-item {
+    margin-top: 20px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    color: white;
+}
+.contact-info {
+  margin-left: 2rem;
+  flex: 1;
+}
+.contact-info p{
+  color: white;
+}
+footer p{
+  color: white;
+  text-align: center;
+}
+}
+
+
+
+

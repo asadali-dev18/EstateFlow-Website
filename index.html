@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+        <link rel="stylesheet" href="indexmedia.css">
+    <title>EstateFlow-Website</title>
+  </head>
+  <body>
+    <header>
+      <div class="Logo">ESTATE FLOW</div>
+      <div class="navbar">
+        <a class="active" href="">HOME</a>
+        <a href="#about">ABOUT US</a>
+        <a href="#catalog">CATALOG</a>
+        <a href="#search">SEARCH</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+      <div class="header-btn"><a href="tel:+12025550143">GET CONSULTATION</a></div>
+    </header>
+    <!-- HERO SECTION -->
+    <div class="hero-container">
+      <div class="hero-img">
+        <img src="hero img.jpg" alt="" />
+      </div>
+      <strong class="hero-heading"
+        >Find Your Dream Home in the <br />Heart of the City</strong
+      >
+      <p class="hero-subhead">
+        "Explore our handpicked selection of luxury villas and apartments with
+        the best amenities and locations."
+      </p>
+      <a href="#search" class="hero-btn">SEARCH PROPERTIES</a>
+    </div>
+    <!-- ABOUT SECTION -->
+    <div class="about-container" id="about">
+      <strong class="about-head slide-right">Our Expertise</strong>
+      <p class="about-para slide-right">
+        We have 10 years of experience in the real estate market. Our team knows
+        exactly how to find the best deals and the safest locations for you. We
+        don't just show you houses; we check everything from legal papers to
+        building quality so you can invest with confidence. From small
+        apartments to luxury villas, we handle everything for you.
+      </p>
+      <img class="about-img-1 scale-up-ver" src="aboutimg1.jpg" alt="" />
+      <img class="about-img-2 slide-right" src="aboutimg2.jpg" alt="" />
+    </div>
+    <!-- CATALOG section -->
+    <div class="catalog-container" id="catalog">
+      <div class="catalog-info slide-right">
+        <strong class="catalog-head">Our Catalog</strong>
+        <p class="catalog-para ">
+          Many construction companies and property owners trust our expertise.
+          We provide the most premium office spaces and modern apartments in the
+          city.
+        </p>
+        <div class="catalog-btns">
+          <button class="catalog-prev-btn">&lt;</button>
+          <button class="catalog-next-btn">&gt;</button>
+        </div>
+      </div>
+      <div class="catalog-display scale-up-ver">
+        <img class="slide active" src="cat-1.jpg" alt="#" />
+        <img class="slide2 slide" src="cat-2.jpg" alt="#" />
+        <img class="slide3 slide" src="cat-3.jpg" alt="#" />
+      </div>
+    </div>
+    <!-- SEARCH SECTION -->
+    <div class="search-container scale-up-1" id="search">
+      <div class="search-split">
+        <div class="search-left-form">
+          <div class="form-content">
+            <strong class="form-heading">Find Your Dream Home</strong>
+            <p class="form-para">
+              Fill the details below to see the best properties
+            </p>
+            <form>
+              <div class="input-box">
+                <label>Location</label>
+                <input type="text" placeholder="e.g. New York, United States" />
+              </div>
+
+              <div class="input-row">
+                <div class="input-box">
+                  <label>Type</label>
+                  <select>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                  </select>
+                </div>
+                <div class="input-box">
+                  <label>Budget</label>
+                  <select>
+                    <option>Any Price</option>
+                    <option>Under 1 Crore</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="full-search-btn">Search Now</button>
+            </form>
+          </div>
+        </div>
+        <div class="search-img">
+          <img src="searchimg.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+    <!-- FOOTER SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <div class="contact-info slide-right">
+          <h2>Get In Touch</h2>
+          <p>
+            Have questions? Our team is here to help you find the perfect
+            property.
+          </p>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@estateflow.com</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <span>+1 (202) 555-0143</span>
+          </div>
+        </div>
+
+        <div class="contact-form-box scale-up-1">
+          <form action="#">
+            <div class="input-group">
+              <input type="text" placeholder="Your Name" required />
+            </div>
+            <div class="input-group">
+              <input type="email" placeholder="Your Email" required />
+            </div>
+            <div class="input-group">
+              <textarea placeholder="How can we help you?" rows="5"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p>
+        Copyright &copy;2025 All rights reserved | This template is made with
+        &hearts; by <a href="tel:+923117566264" class="footer-btn">ASAD ALI</a>
+      </p>
+    </footer>
+    <script src="indexformvalidation.js"></script>
+    <script src="indexanimate.js"></script>
+  </body>
+</html>
